@@ -25,11 +25,28 @@ class SurveyAnswerService implements SurveyAnswerServiceInterface
     * It's up to you to directly call this perform() method directly from the controller
     * or from a job, or any other flow but this is the only method you are allowed to edit on this file
     */
-    public function perform(): bool
+    public function perform(array $data): bool
     {
-        // TODO implement your code in a way that finally you can call the realPerform() method
-        // Sample, the final line of that method will be like:
-        // $this->realPerform($userId, $surveyId, $answers);
+
+        $userId = $data['email'];
+        $surveyId =  $data['survey_name'];
+        
+        //Question data
+
+        $questionId = $data['question_id'];
+        $answer = $data['answer'];
+        $answeredAt = $data['submitted_at'];
+
+        $answers = [
+            [
+            'question_id' => $questionId, 
+            'answer' => $answer,
+            'answered_at' => $answeredAt
+            ]
+        ];
+        
+        
+        $this->realPerform($userId, $surveyId, $answers);
         return true;
     }
 
